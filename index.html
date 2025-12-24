@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grand Luxury Tree</title>
     <style>
-        
         body {
             margin: 0;
             overflow: hidden;
@@ -204,6 +203,239 @@
             padding: 2px 5px;
             pointer-events: none;
         }
+
+        /* Music Button - Square Design */
+        #music-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            pointer-events: auto;
+            cursor: pointer;
+            
+            /* Square design */
+            width: 60px;
+            height: 60px;
+            
+            /* Modern Christmas styling */
+            background: linear-gradient(145deg, #D32F2F, #8B0000);
+            color: #FFD700;
+            border: 2px solid #FFD700;
+            border-radius: 15px; /* Slightly rounded corners */
+            
+            /* Center the icon */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            /* Modern effects */
+            box-shadow: 
+                0 0 20px rgba(255, 0, 0, 0.6),
+                inset 0 0 10px rgba(255, 215, 0, 0.3),
+                0 4px 12px rgba(0, 0, 0, 0.25);
+            
+            /* Smooth animations */
+            animation: gentlePulse 2s infinite ease-in-out;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 20;
+        }
+
+        #music-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 
+                0 0 25px rgba(255, 0, 0, 0.8),
+                inset 0 0 15px rgba(255, 215, 0, 0.4),
+                0 6px 18px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(145deg, #FF0000, #B30000);
+        }
+
+        #music-btn:active {
+            transform: scale(0.95);
+            transition: transform 0.1s;
+        }
+
+        /* Music icon */
+        #music-btn .music-icon {
+            font-size: 26px;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        #music-btn:hover .music-icon {
+            transform: scale(1.15);
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.9);
+        }
+
+        @keyframes gentlePulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 
+                    0 0 20px rgba(255, 0, 0, 0.6),
+                    inset 0 0 10px rgba(255, 215, 0, 0.3);
+            }
+
+            50% {
+                transform: scale(1.05);
+                box-shadow: 
+                    0 0 25px rgba(255, 0, 0, 0.7),
+                    inset 0 0 12px rgba(255, 215, 0, 0.35);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 
+                    0 0 20px rgba(255, 0, 0, 0.6),
+                    inset 0 0 10px rgba(255, 215, 0, 0.3);
+            }
+        }
+
+        /* Gesture Guide - Compact Left Side */
+        #gesture-guide {
+            position: absolute;
+            top: 120px;
+            left: 25px;
+            color: #ccc;
+            font-size: 11px;
+            text-align: left;
+            text-shadow: 0 1px 3px black;
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 180px;
+            line-height: 1.4;
+            z-index: 20;
+            pointer-events: none;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .gesture-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+        }
+
+        .gesture-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .gesture-icon {
+            font-size: 14px;
+            margin-right: 10px;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .gesture-text {
+            flex: 1;
+        }
+
+        .gesture-title {
+            color: #FFD700;
+            font-weight: 600;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .gesture-description {
+            color: #aaa;
+            font-size: 10px;
+            line-height: 1.3;
+        }
+
+        /* Status Badge - Compact Bottom Center */
+        #status-badge {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.75);
+            border: 1.5px solid #FFD700;
+            color: #FFD700;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            text-shadow: 0 0 5px #FFD700;
+            font-family: 'Segoe UI', sans-serif;
+            z-index: 20;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+            min-width: 200px;
+            text-align: center;
+        }
+
+        /* Title Styling */
+        .guide-title {
+            color: #FFD700;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            text-align: center;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #gesture-guide {
+                top: 100px;
+                left: 15px;
+                max-width: 160px;
+                font-size: 10px;
+                padding: 10px 12px;
+            }
+            
+            .gesture-item {
+                margin-bottom: 6px;
+                padding-bottom: 6px;
+            }
+            
+            .gesture-icon {
+                font-size: 12px;
+                margin-right: 8px;
+                min-width: 20px;
+            }
+            
+            .gesture-title {
+                font-size: 9px;
+            }
+            
+            .gesture-description {
+                font-size: 9px;
+            }
+            
+            #status-badge {
+                font-size: 12px;
+                padding: 6px 16px;
+                bottom: 20px;
+                min-width: 180px;
+            }
+            
+            #music-btn {
+                width: 50px;
+                height: 50px;
+                top: 20px;
+                left: 20px;
+                border-radius: 12px;
+            }
+            
+            #music-btn .music-icon {
+                font-size: 22px;
+            }
+        }
     </style>
 
     <style>
@@ -233,6 +465,47 @@
     <div id="ui-layer">
         <h1>Merry Christmas</h1>
     </div>
+
+    <!-- Added UI Elements -->
+    <button id="music-btn">
+        <div class="music-icon">🎵</div>
+    </button>
+    
+    <!-- Compact Gesture Guide - Left Side -->
+    <div id="gesture-guide">
+        <div class="guide-title">Gesture Controls</div>
+        <div class="gesture-item">
+            <div class="gesture-icon">🖐</div>
+            <div class="gesture-text">
+                <div class="gesture-title">Open Hand</div>
+                <div class="gesture-description">Expand Tree</div>
+            </div>
+        </div>
+        <div class="gesture-item">
+            <div class="gesture-icon">👌</div>
+            <div class="gesture-text">
+                <div class="gesture-title">Pinch</div>
+                <div class="gesture-description">View Photo</div>
+            </div>
+        </div>
+        <div class="gesture-item">
+            <div class="gesture-icon">✊</div>
+            <div class="gesture-text">
+                <div class="gesture-title">Fist</div>
+                <div class="gesture-description">Collapse Tree</div>
+            </div>
+        </div>
+        <div class="gesture-item">
+            <div class="gesture-icon">🤲</div>
+            <div class="gesture-text">
+                <div class="gesture-title">2 Hands</div>
+                <div class="gesture-description">Heart Shape</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Compact Status Badge - Bottom Center -->
+    <div id="status-badge">🎄 Merry Christmas 🎄</div>
 
     <div id="webcam-wrapper">
         <video id="webcam" autoplay playsinline></video>
@@ -282,7 +555,8 @@
             focusTarget: null,
             hand: { detected: false, x: 0, y: 0 },
             rotation: { x: 0, y: 0 },
-            heartDetected: false
+            heartDetected: false,
+            twoHandsHeart: false
         };
 
         let scene, camera, renderer, composer;
@@ -294,7 +568,13 @@
         let caneTexture;
         let snowSystem;
         let heartParticles = [];
+        let bgMusic = null;
+        let musicPlaying = false;
         const debugInfo = document.getElementById('debug-info');
+        const statusBadge = document.getElementById('status-badge');
+        const musicBtn = document.getElementById('music-btn');
+        const musicIcon = musicBtn.querySelector('.music-icon');
+        const gestureGuide = document.getElementById('gesture-guide');
 
         async function init() {
             initThree();
@@ -308,6 +588,7 @@
             loadPredefinedImages();
             setupPostProcessing();
             setupEvents();
+            initMusic();
             await initMediaPipe();
 
             const loader = document.getElementById('loader');
@@ -315,6 +596,34 @@
             setTimeout(() => loader.remove(), 800);
 
             animate();
+        }
+
+        // --- Initialize Music ---
+        function initMusic() {
+            bgMusic = new Audio('./audio.mp3');
+            bgMusic.loop = true;
+            bgMusic.volume = 0.7;
+            
+            musicBtn.addEventListener('click', () => {
+                if (musicPlaying) {
+                    bgMusic.pause();
+                    musicPlaying = false;
+                    musicIcon.textContent = '🎵';
+                    musicBtn.style.background = 'linear-gradient(145deg, #2E8B57, #006400)';
+                    musicBtn.style.borderColor = '#90EE90';
+                    musicBtn.style.boxShadow = '0 0 20px rgba(46, 139, 87, 0.6), inset 0 0 10px rgba(144, 238, 144, 0.3)';
+                } else {
+                    bgMusic.play().catch(e => {
+                        console.log("Audio playback failed:", e);
+                        musicIcon.textContent = '🔇';
+                    });
+                    musicPlaying = true;
+                    musicIcon.textContent = '🔊';
+                    musicBtn.style.background = 'linear-gradient(145deg, #D32F2F, #8B0000)';
+                    musicBtn.style.borderColor = '#FFD700';
+                    musicBtn.style.boxShadow = '0 0 20px rgba(255, 0, 0, 0.6), inset 0 0 10px rgba(255, 215, 0, 0.3)';
+                }
+            });
         }
 
         // --- 增强版图片加载系统 ---
@@ -542,8 +851,8 @@
         }
 
         function updateHeartParticles(dt) {
-            const targetScale = STATE.heartDetected ? 1.2 : 0;
-            const targetOpacity = STATE.heartDetected ? 1 : 0;
+            const targetScale = (STATE.heartDetected || STATE.twoHandsHeart) ? 1.2 : 0;
+            const targetOpacity = (STATE.heartDetected || STATE.twoHandsHeart) ? 1 : 0;
 
             heartParticles.forEach((heart, i) => {
                 const currentScale = heart.scale.x;
@@ -556,7 +865,7 @@
                     3 * dt
                 );
 
-                if (STATE.heartDetected) {
+                if (STATE.heartDetected || STATE.twoHandsHeart) {
                     const t = clock.elapsedTime * heart.userData.speed;
                     const angle = heart.userData.baseAngle + t;
                     const radius = heart.userData.baseRadius + Math.sin(t * 2) * 0.5;
@@ -876,7 +1185,7 @@
                     delegate: "GPU"
                 },
                 runningMode: "VIDEO",
-                numHands: 1
+                numHands: 2  // Changed to 2 for two-hand detection
             });
 
             if (navigator.mediaDevices?.getUserMedia) {
@@ -906,10 +1215,48 @@
         }
 
         function processGestures(result) {
+            // First check for two hands forming heart shape
+            if (result.landmarks && result.landmarks.length === 2) {
+                const hand1 = result.landmarks[0];
+                const hand2 = result.landmarks[1];
+
+                // Get thumb and index finger tips of both hands
+                const thumb1 = hand1[4];
+                const index1 = hand1[8];
+                const thumb2 = hand2[4];
+                const index2 = hand2[8];
+
+                // Calculate distances between fingers
+                const thumbDist = Math.hypot(thumb1.x - thumb2.x, thumb1.y - thumb2.y);
+                const indexDist = Math.hypot(index1.x - index2.x, index1.y - index2.y);
+
+                // Check if they form a heart shape
+                const avgY1 = (thumb1.y + index1.y) / 2;
+                const avgY2 = (thumb2.y + index2.y) / 2;
+                const thumbsClose = thumbDist < 0.08;
+                const indexesApart = indexDist > 0.15;
+                const sameHeight = Math.abs(avgY1 - avgY2) < 0.1;
+
+                if (thumbsClose && indexesApart && sameHeight) {
+                    STATE.twoHandsHeart = true;
+                    STATE.mode = 'TREE'; // Keep tree mode but show heart particles
+                    statusBadge.innerText = "🤲 2 Hands Heart";
+                    statusBadge.style.color = "#FF69B4";
+                    debugInfo.innerText = `❤️ TWO HANDS HEART DETECTED! ❤️`;
+                    return;
+                }
+            }
+
+            STATE.twoHandsHeart = false;
+
+            // Single hand detection
             if (result.landmarks && result.landmarks.length > 0) {
                 const lm = result.landmarks[0];
+                STATE.hand.detected = true;
+                STATE.hand.x = (lm[9].x - 0.5) * 2;
+                STATE.hand.y = (lm[9].y - 0.5) * 2;
 
-                // 首先检测 C 手势（爱心手势）
+                // Check for C gesture (single hand heart)
                 const thumb = lm[4];
                 const index = lm[8];
                 const middle = lm[12];
@@ -929,26 +1276,15 @@
                 if (thumbIndexRatio > 0.8 && thumbIndexRatio < 2.0 &&
                     middleCurled && ringCurled && pinkyCurled) {
                     STATE.heartDetected = true;
+                    STATE.mode = 'TREE'; // Keep tree mode but show heart particles
+                    statusBadge.innerText = "❤️ Heart Gesture";
+                    statusBadge.style.color = "#FF69B4";
                     debugInfo.innerText = `❤️ HEART DETECTED (C gesture)! ❤️`;
                     return;
                 }
-            }
 
-            STATE.heartDetected = false;
-
-            if (result.landmarks && result.landmarks.length > 0) {
-                STATE.hand.detected = true;
-                const lm = result.landmarks[0];
-                STATE.hand.x = (lm[9].x - 0.5) * 2;
-                STATE.hand.y = (lm[9].y - 0.5) * 2;
-
-                const thumb = lm[4];
-                const index = lm[8];
-                const wrist = lm[0];
-                const middleMCP = lm[9];
-
-                const handSize = Math.hypot(middleMCP.x - wrist.x, middleMCP.y - wrist.y);
-                if (handSize < 0.02) return;
+                // Regular gesture detection
+                STATE.heartDetected = false;
 
                 const tips = [lm[8], lm[12], lm[16], lm[20]];
                 let avgTipDist = 0;
@@ -961,21 +1297,37 @@
 
                 debugInfo.innerText = `Size: ${handSize.toFixed(2)} | Ext: ${extensionRatio.toFixed(2)} | Pinch: ${pinchRatio.toFixed(2)} | Mode: ${STATE.mode}`;
 
+                // Gesture logic from online code
                 if (extensionRatio < 1.5) {
+                    // FIST: Collapse Tree
                     STATE.mode = 'TREE';
                     STATE.focusTarget = null;
+                    statusBadge.innerText = "✊ Collapse";
+                    statusBadge.style.color = "#FFD700";
                 } else if (pinchRatio < 0.35) {
+                    // PINCH: View Photo
                     if (STATE.mode !== 'FOCUS') {
                         STATE.mode = 'FOCUS';
                         const photos = particleSystem.filter(p => p.type === 'PHOTO');
-                        if (photos.length) STATE.focusTarget = photos[Math.floor(Math.random() * photos.length)].mesh;
+                        if (photos.length) {
+                            STATE.focusTarget = photos[Math.floor(Math.random() * photos.length)].mesh;
+                            statusBadge.innerText = "👌 View Photo";
+                            statusBadge.style.color = "#00FFFF";
+                        }
                     }
                 } else if (extensionRatio > 1.7) {
+                    // OPEN HAND: Expand Tree
                     STATE.mode = 'SCATTER';
                     STATE.focusTarget = null;
+                    statusBadge.innerText = "🖐 Expand";
+                    statusBadge.style.color = "#FFA500";
                 }
             } else {
                 STATE.hand.detected = false;
+                STATE.heartDetected = false;
+                STATE.twoHandsHeart = false;
+                statusBadge.innerText = "🎄 Merry Christmas 🎄";
+                statusBadge.style.color = "#FFD700";
                 debugInfo.innerText = "No hand detected";
             }
         }
@@ -994,6 +1346,21 @@
                     if (controls) controls.classList.toggle('ui-hidden');
                     const webcam = document.getElementById('webcam-wrapper');
                     if (webcam) webcam.classList.toggle('ui-hidden');
+                    statusBadge.classList.toggle('ui-hidden');
+                    gestureGuide.classList.toggle('ui-hidden');
+                    musicBtn.classList.toggle('ui-hidden');
+                }
+                
+                // Space to toggle music
+                if (e.key === ' ') {
+                    e.preventDefault();
+                    musicBtn.click();
+                }
+                
+                // M to toggle music
+                if (e.key.toLowerCase() === 'm') {
+                    e.preventDefault();
+                    musicBtn.click();
                 }
             });
         }
